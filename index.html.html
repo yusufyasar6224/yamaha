@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motorizm</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(135deg,#0f2027,#1c2541,#3a0ca3);
+  color:white;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(12px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+header h1{
+  color:#e63946;
+  font-size:28px;
+}
+
+nav a{
+  margin:0 10px;
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+  font-weight:500;
+}
+
+nav a:hover{
+  color:#e63946;
+}
+
+.hero{
+  height:450px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),url("r1banner.jpg");
+  background-size: cover;
+  background-position:center  ;
+}
+
+.hero h2{
+  font-size:42px;
+  color:#e63946;
+}
+
+.hero p{
+  margin: top 20px;px;
+  font-size:18px;
+}
+
+.container{padding:40px}
+
+h2{
+  margin-bottom:20px;
+  color:#e63946;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:20px;
+  transition:0.4s;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.7);
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,0,0,0.3),transparent);
+  transition:0.5s;
+}
+
+.card:hover::before{left:100%}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:10px;
+}
+
+select{
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:15px;
+  border:none;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(0,0,0,0.5);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+th{
+  background:#e63946;
+}
+
+th,td{
+  padding:12px;
+  text-align:center;
+}
+
+tr:hover{background:rgba(255,255,255,0.1)}
+
+.toggle-btn{
+  background:#e63946;
+  border:none;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+  color:white;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+  background:rgba(0,0,0,0.7);
+
+  
+}
+
+.info-wrapper {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px 0;
+}
+
+.section {
+  flex: 1;
+  min-width: 320px;
+  background: rgba(255, 255, 255, 0.03); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+
+#teknik { border-bottom: 3px solid #ff4d4d; box-shadow: 0 10px 20px rgba(255, 77, 77, 0.1); }
+
+#guvenlik { border-bottom: 3px solid #00d2ff; box-shadow: 0 10px 20px rgba(0, 210, 255, 0.1); }
+
+.section h2 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 24px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+.section ul { list-style: none; padding: 0; }
+
+.section li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-weight: 500;
+}
+
+
+.icon-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+
+#teknik .icon-box { 
+  color: #ff4d4d; 
+  border: 1px solid rgba(255, 77, 77, 0.3);
+  text-shadow: 0 0 10px #ff4d4d; 
+}
+
+
+#guvenlik .icon-box { 
+  color: #00d2ff; 
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  text-shadow: 0 0 10px #00d2ff; 
+}
+
+
+.section li:hover .icon-box {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.1);
+}
+</style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<body>
+
+<header>
+<h1>Motorizm</h1>
+<nav>
+<a href="#tanitim">Tanıtım</a>
+<a href="#teknik">Teknik</a>
+<a href="#guvenlik">Güvenlik</a>
+<a href="#karsilastirma">Karşılaştırma</a>
+</nav>
+<button class="toggle-btn" onclick="toggleMode()">🌙</button>
+</header>
+
+<div class="hero">
+<h2>Yamaha YZF-R1 ile Gücü Hisset</h2>
+<p>Agresif tasarım, saf performans</p>
+</div>
+
+<div class="container">
+
+<section id="tanitim">
+<h2>Yamaha Motor Tanıtımı</h2>
+<div class="cards">
+
+<div class="card">
+<img src="r7.jpg">
+<h3>Yamaha YZF-R7</h3>
+<p>700cc süper spor performans canavarı.</p>
+</div>
+
+<div class="card">
+<img src="MT07.jpg">
+<h3>Yamaha MT-07</h3>
+<p>Şehir içi güçlü ve dengeli naked.</p>
+</div>
+
+<div class="card">
+<img src="yamaha6.jpg">
+<h3>Yamaha R6</h3>
+<p>600cc yüksek devirli supersport.</p>
+</div>
+
+<div class="card">
+<img src="MT09.jpg">
+<h3>Yamaha MT-09</h3>
+<p>Triple motorlu agresif naked.</p>
+</div>
+
+<div class="card">
+<img src="tenere.jpg">
+<h3>Yamaha Tenere 700</h3>
+<p>Macera ve off-road ustası.</p>
+</div>
+
+</div>
+</section>
+
+<div class="info-wrapper">
+    <div class="section" id="teknik">
+        <h2><i class="fas fa-motorcycle"></i> Kullanım Teknikleri</h2>
+        <ul>
+            <li><div class="icon-box"><i class="fas fa-gauge-high"></i></div> Gazı kontrollü aç</li>
+            <li><div class="icon-box"><i class="fas fa-circle-dot"></i></div> Frenleri dengeli kullan</li>
+            <li><div class="icon-box"><i class="fas fa-road"></i></div> Virajda doğru yatış açısı</li>
+            <li><div class="icon-box"><i class="fas fa-eye"></i></div> Aynaları Sık Kontrol et</li>
+        </ul>
+    </div>
+
+    <div class="section" id="guvenlik">
+        <h2><i class="fas fa-shield-halved"></i> Güvenlik Önlemleri</h2>
+        <ul>
+            <li><div class="icon-box"><i class="fas fa-hard-hat"></i></div> Kask ve ekipman şart</li>
+            <li><div class="icon-box"><i class="fas fa-wrench"></i></div> Düzenli motor bakımını yap</li>
+            <li><i class="icon-box fas fa-triangle-exclamation"></i> Yol şartlarını analiz et</li>
+            <li><div class="icon-box"><i class="fas fa-dharmachakra"></i></div> Lastik Basınçlarını kontrol et</li>
+        </ul>
+    </div>
+</div>
+<section id="karsilastirma">
+<h2>Motor Karşılaştırma</h2>
+<select onchange="filterTable(this.value)">
+<option value="all">Tümü</option>
+<option value="sport">Sport</option>
+<option value="naked">Naked</option>
+<option value="adventure">Adventure</option>
+</select>
+
+<table id="motorTable">
+<tr>
+<th>Model</th>
+<th>Tip</th>
+<th>Motor</th>
+<th>Güç</th>
+</tr>
+
+<tr data-type="sport"><td>R1</td><td>Sport</td><td>1000cc</td><td>200 HP</td></tr>
+<tr data-type="sport"><td>R6</td><td>Sport</td><td>600cc</td><td>118 HP</td></tr>
+<tr data-type="sport"><td>R7</td><td>Sport</td><td>700cc</td><td>73 HP</td></tr>
+<tr data-type="naked"><td>MT-07</td><td>Naked</td><td>700cc</td><td>74 HP</td></tr>
+<tr data-type="naked"><td>MT-09</td><td>Naked</td><td>890cc</td><td>119 HP</td></tr>
+<tr data-type="adventure"><td>Tenere 700</td><td>Adventure</td><td>700cc</td><td>74 HP</td></tr>
+
+</table>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Motorizm | Tüm Hakları Saklıdır</p>
+</footer>
+
+<script>
+function toggleMode(){document.body.classList.toggle("light-mode")}
+function filterTable(type){
+let rows=document.querySelectorAll("#motorTable tr[data-type]");
+rows.forEach(r=>{r.style.display=(type==='all'||r.dataset.type===type)?"":"none"})}
+</script>
+
+</body>
+</html>
+
